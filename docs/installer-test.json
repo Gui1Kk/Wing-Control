@@ -1,0 +1,227 @@
+{
+    "schema_version":  1,
+    "status":  "PASS",
+    "run_id":  "20261214-045109-456-099bb40c",
+    "started_at_utc":  "2026-12-14T04:51:09.4638747Z",
+    "workspace":  "C:\\Users\\guiga\\Documents\\WingControl",
+    "setup":  {
+                  "path":  "C:\\Users\\guiga\\Documents\\WingControl\\dist\\WingControl-Setup.exe",
+                  "sha256":  "4BC7A181DF3BFE15A77495A7AE48CBC581620B60CD35E7ED3FDF856B95856B97"
+              },
+    "install_directory":  "C:\\Users\\guiga\\Documents\\WingControl\\build\\qa-install-v2",
+    "separate_data_directory":  "C:\\Users\\guiga\\Documents\\WingControl\\build\\qa-data\\run-20261214-045109-456-099bb40c",
+    "steps":  [
+                  {
+                      "name":  "Validar o setup e os caminhos isolados",
+                      "status":  "PASS",
+                      "details":  {
+                                      "data_separate":  true,
+                                      "setup_exists":  true,
+                                      "install_target_fresh":  true,
+                                      "legacy_uninstaller_preserved":  true,
+                                      "legacy_residue_files":  [
+                                                                   "C:\\Users\\guiga\\Documents\\WingControl\\build\\qa-residue\\Uninstall-20261003-051936-950-786181ed.exe"
+                                                               ],
+                                      "install_and_data_paths_inside_workspace":  true
+                                  }
+                  },
+                  {
+                      "name":  "Instalação silenciosa /TEST=1",
+                      "status":  "PASS",
+                      "details":  {
+                                      "installed_docs":  [
+                                                             "OSD-COVERAGE.md",
+                                                             "VALIDATION.md"
+                                                         ],
+                                      "installed_files":  [
+                                                              "CoreMessagingXP.dll",
+                                                              "dcompi.dll",
+                                                              "dwmcorei.dll",
+                                                              "DwmSceneI.dll",
+                                                              "JSON-LICENSE.txt",
+                                                              "marshal.dll",
+                                                              "Microsoft.DirectManipulation.dll",
+                                                              "Microsoft.Graphics.Display.dll",
+                                                              "Microsoft.InputStateManager.dll",
+                                                              "Microsoft.Internal.FrameworkUdk.dll",
+                                                              "Microsoft.UI.Composition.OSSupport.dll",
+                                                              "Microsoft.UI.Designer.dll",
+                                                              "Microsoft.UI.dll",
+                                                              "Microsoft.UI.Input.dll",
+                                                              "Microsoft.UI.pri",
+                                                              "Microsoft.UI.Windowing.Core.dll",
+                                                              "Microsoft.UI.Windowing.dll",
+                                                              "Microsoft.UI.Xaml.Controls.dll",
+                                                              "Microsoft.UI.Xaml.Controls.pri",
+                                                              "Microsoft.ui.xaml.dll",
+                                                              "Microsoft.UI.Xaml.Internal.dll",
+                                                              "Microsoft.UI.Xaml.Phone.dll",
+                                                              "Microsoft.ui.xaml.resources.19h1.dll",
+                                                              "Microsoft.ui.xaml.resources.common.dll",
+                                                              "Microsoft.Windows.ApplicationModel.Resources.dll",
+                                                              "Microsoft.WindowsAppRuntime.Bootstrap.dll",
+                                                              "Microsoft.WindowsAppRuntime.dll",
+                                                              "Microsoft.WindowsAppRuntime.pri",
+                                                              "MRM.dll",
+                                                              "NVAPI-LICENSE.txt",
+                                                              "PushNotificationsLongRunningTask.ProxyStub.dll",
+                                                              "README.md",
+                                                              "RestartAgent.exe",
+                                                              "THIRD-PARTY-NOTICES.md",
+                                                              "unins000.dat",
+                                                              "unins000.exe",
+                                                              "WebView2Loader.dll",
+                                                              "WingControl.exe",
+                                                              "WingControl.pri",
+                                                              "WingProbe.exe",
+                                                              "WinUIEdit.dll",
+                                                              "wuceffectsi.dll"
+                                                          ],
+                                      "docs_sha256":  {
+                                                          "VALIDATION.md":  {
+                                                                                "sha256":  "F50B0F68169E8D65F98E885F2405E036765C60119A2EF6845DA623CAAD4954F6",
+                                                                                "matches_source":  true
+                                                                            },
+                                                          "OSD-COVERAGE.md":  {
+                                                                                  "sha256":  "0AB7EF6B8752CD9C082BDB1C207EF8CB9BE63279925443CD97E101C105454E46",
+                                                                                  "matches_source":  true
+                                                                              }
+                                                      },
+                                      "exit_code":  0
+                                  }
+                  },
+                  {
+                      "name":  "Abrir WingProbe --help",
+                      "status":  "PASS",
+                      "details":  {
+                                      "exit_code":  0,
+                                      "usage_present":  true
+                                  }
+                  },
+                  {
+                      "name":  "Abrir WingControl --smoke-test com datadir isolado",
+                      "status":  "PASS",
+                      "details":  {
+                                      "hardware_writes":  false,
+                                      "profile_names":  [
+                                                            "HDR",
+                                                            "SDR",
+                                                            "Competitivo"
+                                                        ],
+                                      "native_window":  true,
+                                      "screenshot":  "C:\\Users\\guiga\\Documents\\WingControl\\build\\qa-data\\run-20261214-045109-456-099bb40c\\smoke.png",
+                                      "active_monitor_count":  2,
+                                      "profile_count":  3,
+                                      "screenshot_exists":  true,
+                                      "crud_search_ui":  true,
+                                      "exit_code":  0,
+                                      "ui_flags":  {
+                                                       "profile_editor_dialog":  true,
+                                                       "rules_cancel":  true,
+                                                       "mapping_cancel":  true,
+                                                       "mapping_capture_read":  true,
+                                                       "fractional_refresh_preserved":  true,
+                                                       "imported_bpc_preserved":  true,
+                                                       "compact_window_controls":  true,
+                                                       "modal_timer_reentrancy_guard":  true
+                                                   }
+                                  }
+                  },
+                  {
+                      "name":  "Atualização silenciosa pelo mesmo setup e mesmo destino",
+                      "status":  "PASS",
+                      "details":  {
+                                      "setup_and_payload_sha256":  {
+                                                                       "setup_sha256":  "4BC7A181DF3BFE15A77495A7AE48CBC581620B60CD35E7ED3FDF856B95856B97",
+                                                                       "control_sha256":  "12FEC61BBE434A7A517CCFC3389104AA2A05BF4C39D943CCCAEC762E73B0D818",
+                                                                       "probe_sha256":  "ACDE8D58C3832C5F71B74D9DF9EF9BCC097D075406B22511C873429AA5A42411"
+                                                                   },
+                                      "profile_data_unchanged":  true,
+                                      "destination_unchanged":  true,
+                                      "exit_code":  0
+                                  }
+                  },
+                  {
+                      "name":  "Desinstalação silenciosa Inno Setup e validação de preservação de dados",
+                      "status":  "PASS",
+                      "details":  {
+                                      "exit_code":  0,
+                                      "install_directory_removed":  true,
+                                      "profile_data_preserved":  true,
+                                      "used_standard_silent_self_cleanup":  true,
+                                      "install_files_removed":  true,
+                                      "docs_removed":  true
+                                  }
+                  }
+              ],
+    "smoke":  {
+                  "exit_code":  0,
+                  "evidence_path":  "C:\\Users\\guiga\\Documents\\WingControl\\build\\qa-data\\run-20261214-045109-456-099bb40c\\smoke.json",
+                  "screenshot_path":  "C:\\Users\\guiga\\Documents\\WingControl\\build\\qa-data\\run-20261214-045109-456-099bb40c\\smoke.png",
+                  "screenshot_exists":  true,
+                  "native_window":  true,
+                  "crud_search_ui":  true,
+                  "ui_flags":  {
+                                   "profile_editor_dialog":  true,
+                                   "rules_cancel":  true,
+                                   "mapping_cancel":  true,
+                                   "mapping_capture_read":  true,
+                                   "fractional_refresh_preserved":  true,
+                                   "imported_bpc_preserved":  true,
+                                   "compact_window_controls":  true,
+                                   "modal_timer_reentrancy_guard":  true
+                               },
+                  "active_monitor_count":  2,
+                  "profile_count":  3,
+                  "profile_names":  [
+                                        "HDR",
+                                        "SDR",
+                                        "Competitivo"
+                                    ],
+                  "hardware_writes":  false
+              },
+    "probe":  {
+                  "help_exit_code":  0,
+                  "usage_present":  true
+              },
+    "documentation":  {
+                          "directory":  "C:\\Users\\guiga\\Documents\\WingControl\\build\\qa-install-v2\\docs",
+                          "files":  {
+                                        "VALIDATION.md":  {
+                                                              "sha256":  "F50B0F68169E8D65F98E885F2405E036765C60119A2EF6845DA623CAAD4954F6",
+                                                              "matches_source":  true
+                                                          },
+                                        "OSD-COVERAGE.md":  {
+                                                                "sha256":  "0AB7EF6B8752CD9C082BDB1C207EF8CB9BE63279925443CD97E101C105454E46",
+                                                                "matches_source":  true
+                                                            }
+                                    }
+                      },
+    "upgrade":  {
+                    "same_setup":  true,
+                    "exit_code":  0,
+                    "payload_sha256":  {
+                                           "setup_sha256":  "4BC7A181DF3BFE15A77495A7AE48CBC581620B60CD35E7ED3FDF856B95856B97",
+                                           "control_sha256":  "12FEC61BBE434A7A517CCFC3389104AA2A05BF4C39D943CCCAEC762E73B0D818",
+                                           "probe_sha256":  "ACDE8D58C3832C5F71B74D9DF9EF9BCC097D075406B22511C873429AA5A42411"
+                                       },
+                    "docs_sha256":  {
+                                        "VALIDATION.md":  {
+                                                              "sha256":  "F50B0F68169E8D65F98E885F2405E036765C60119A2EF6845DA623CAAD4954F6",
+                                                              "matches_source":  true
+                                                          },
+                                        "OSD-COVERAGE.md":  {
+                                                                "sha256":  "0AB7EF6B8752CD9C082BDB1C207EF8CB9BE63279925443CD97E101C105454E46",
+                                                                "matches_source":  true
+                                                            }
+                                    }
+                },
+    "uninstall":  {
+                      "exit_code":  0,
+                      "install_files_removed":  true,
+                      "installed_docs_removed":  true,
+                      "separate_profile_data_preserved":  true
+                  },
+    "finished_at_utc":  "2026-12-14T04:51:22.5066347Z",
+    "data_files_preserved":  true
+}

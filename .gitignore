@@ -1,0 +1,9 @@
+/build/
+/dist/
+/third_party/nvapi/
+*.jpeg
+*.user
+/.vs/
+/docs/*.bmp
+/docs/*.bak
+/packages/

@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "status": "FAIL",
+  "run_id": "20261003-060734-304-88f7e7aa",
+  "started_at_utc": "2026-10-03T06:07:34.3176263Z",
+  "workspace": "C:\\Users\\guiga\\Documents\\WingControl",
+  "setup": {
+    "path": "C:\\Users\\guiga\\Documents\\WingControl\\dist\\WingControl-Setup.exe"
+  },
+  "install_directory": "C:\\Users\\guiga\\Documents\\WingControl\\build\\qa-install-v2",
+  "separate_data_directory": "C:\\Users\\guiga\\Documents\\WingControl\\build\\qa-data\\run-20261003-060734-304-88f7e7aa",
+  "steps": [
+    {
+      "name": "Validar o setup e os caminhos isolados",
+      "status": "PASS",
+      "details": {
+        "legacy_uninstaller_preserved": true,
+        "install_target_fresh": true,
+        "setup_exists": true,
+        "legacy_residue_files": [
+          "C:\\Users\\guiga\\Documents\\WingControl\\build\\qa-residue\\Uninstall-20261003-051936-950-786181ed.exe"
+        ],
+        "data_separate": true,
+        "install_and_data_paths_inside_workspace": true
+      }
+    },
+    {
+      "name": "Instalação silenciosa /TEST=1",
+      "status": "PASS",
+      "details": {
+        "installed_files": [
+          "JSON-LICENSE.txt",
+          "NVAPI-LICENSE.txt",
+          "README.md",
+          "THIRD-PARTY-NOTICES.md",
+          "Uninstall.exe",
+          "WingControl.exe",
+          "WingProbe.exe"
+        ],
+        "exit_code": 0,
+        "docs_sha256": {
+          "VALIDATION.md": {
+            "sha256": "56121650465D3D96449B4B17603B566CDA46109C255B274509CE83FAD082A0FB",
+            "matches_source": true
+          },
+          "OSD-COVERAGE.md": {
+            "sha256": "0AB7EF6B8752CD9C082BDB1C207EF8CB9BE63279925443CD97E101C105454E46",
+            "matches_source": true
+          }
+        },
+        "installed_docs": [
+          "OSD-COVERAGE.md",
+          "VALIDATION.md"
+        ]
+      }
+    },
+    {
+      "name": "Abrir WingProbe --help",
+      "status": "PASS",
+      "details": {
+        "usage_present": true,
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "Abrir WingControl --smoke-test com datadir isolado",
+      "status": "FAIL",
+      "details": {
+        "error": "Smoke test não confirmou o controle profile_editor_dialog."
+      }
+    },
+    {
+      "name": "Limpeza de segurança após falha",
+      "status": "PASS",
+      "details": {
+        "executable_sha256": "64F034284396D45EAA96190B26592DDC57B461667A34E9AC1E9157A0ECD99BB6",
+        "used_standard_silent_self_cleanup": true,
+        "exit_code": 0
+      }
+    }
+  ],
+  "smoke": {
+    "exit_code": 1,
+    "evidence_path": "C:\\Users\\guiga\\Documents\\WingControl\\build\\qa-data\\run-20261003-060734-304-88f7e7aa\\smoke.json",
+    "screenshot_path": "C:\\Users\\guiga\\Documents\\WingControl\\build\\qa-data\\run-20261003-060734-304-88f7e7aa\\smoke.bmp",
+    "native_window": null,
+    "crud_search_ui": null,
+    "profile_count": null,
+    "hardware_writes": null,
+    "screenshot_exists": false,
+    "ui_flags": {
+      "profile_editor_dialog": null,
+      "rules_cancel": null,
+      "mapping_cancel": null,
+      "mapping_capture_read": null,
+      "fractional_refresh_preserved": null,
+      "imported_bpc_preserved": null,
+      "compact_window_controls": null
+    }
+  },
+  "error": "Smoke test não confirmou o controle profile_editor_dialog.",
+  "finished_at_utc": "2026-10-03T06:07:39.5247610Z",
+  "data_files_preserved": true
+}

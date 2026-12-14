@@ -1,0 +1,11 @@
+{
+  "utc": "2026-10-03T06:15:28.7410612Z",
+  "scope": "launch_and_committed_exit_only",
+  "finished": true,
+  "hardware_writes": false,
+  "pid": 10776,
+  "separate_process": true,
+  "status": "committed",
+  "exe_sha256": "B5764AD8617F96F6016C87B1E3052B174409D6F947CF25E502E5DDF300F27751",
+  "exit_code": 0
+}

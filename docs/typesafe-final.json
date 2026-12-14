@@ -1,0 +1,57 @@
+{
+  "tool": "jev_verify",
+  "model": "jev-latest",
+  "provider": "typesafe",
+  "auto_accept": 0.8,
+  "summary": {
+    "verified": 2,
+    "contradicted": 1,
+    "unsupported": 0,
+    "needs_review": 0
+  },
+  "results": [
+    {
+      "id": "claim0",
+      "claim": "A suíte C++ passou em 21 grupos com TOTAL FAILURES=0.",
+      "verdict": "verified",
+      "probabilities": {
+        "contradicts": 0.01,
+        "supports": 0.98,
+        "says_nothing": 0.01
+      },
+      "confidence": 0.98,
+      "action": "auto",
+      "supporting_evidence": "native-tests"
+    },
+    {
+      "id": "claim1",
+      "claim": "As transições reais HDR, SDR e Competitivo e todos os controles OSD já foram comprovados no monitor físico.",
+      "verdict": "contradicted",
+      "probabilities": {
+        "says_nothing": 0,
+        "supports": 0,
+        "contradicts": 1
+      },
+      "confidence": 1,
+      "action": "auto",
+      "supporting_evidence": null
+    },
+    {
+      "id": "claim2",
+      "claim": "O smoke nativo passou em editar perfil, preservar Hz fracionário e BPC, cancelar diálogos, busca e foco, com hardware_writes false.",
+      "verdict": "verified",
+      "probabilities": {
+        "says_nothing": 0,
+        "supports": 1,
+        "contradicts": 0
+      },
+      "confidence": 1,
+      "action": "auto",
+      "supporting_evidence": "native-smoke"
+    }
+  ],
+  "usage": {
+    "input_tokens": 1522,
+    "output_tokens": 281
+  }
+}

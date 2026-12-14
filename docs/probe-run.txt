@@ -1,0 +1,19 @@
+WingProbe - snapshot de hardware somente leitura
+captured_at=2026-10-03T05:17:49.532Z
+
+monitor_id=mon-06906B6334991645
+identity_basis=interface_path+manufacturer+product
+identity_fields={"edid_manufacturer":"SKG","edid_product_code":"2720","edid_serial_number":null,"edid_name":"SFWGFB27160"}
+active=True
+display={"bits_per_color_channel":10,"hdr":true,"hdr_active_color_mode":2,"hdr_supported":true,"height":2160,"refresh_den":1,"refresh_num":160,"width":3840}
+max_mode_fhd_1920x1080=160/1
+max_mode_uhd_3840x2160=160/1
+fhd_320_available=False
+nvidia={"bpc":10,"error":null,"format":"RGB","range":"Full","status":"ok","supported":{"combinations":[{"bpc":8,"format":"RGB","range":"Full"},{"bpc":8,"format":"RGB","range":"Limited"},{"bpc":8,"format":"YUV422","range":"Limited"},{"bpc":8,"format":"YUV444","range":"Limited"},{"bpc":8,"format":"YUV420","range":"Limited"},{"bpc":10,"format":"RGB","range":"Full"},{"bpc":10,"format":"RGB","range":"Limited"},{"bpc":10,"format":"YUV422","range":"Limited"},{"bpc":10,"format":"YUV444","range":"Limited"},{"bpc":10,"format":"YUV420","range":"Limited"},{"bpc":12,"format":"RGB","range":"Full"},{"bpc":12,"format":"RGB","range":"Limited"},{"bpc":12,"format":"YUV422","range":"Limited"},{"bpc":12,"format":"YUV444","range":"Limited"},{"bpc":12,"format":"YUV420","range":"Limited"}],"query_complete":true,"scope":"current_active_display_mode"}}
+capabilities={"ddc_ci":null,"error":"GetCapabilitiesStringLength indisponivel (Windows 3223725449): Uma operação falhou porque uma mensagem DDC/CI tinha um valor inválido no campo de comando.","string":null,"vcp_codes":[],"vcp_values":{}}
+vcp={"10":{"current":52,"error":null,"maximum":null,"readable":true},"12":{"current":50,"error":null,"maximum":null,"readable":true},"14":{"current":1,"error":null,"maximum":null,"readable":true},"60":{"current":0,"error":null,"maximum":null,"readable":true}}
+icc={"error":"ColorProfileGetDisplayDefault falhou (HRESULT 2147942402)","extended":"Principal.icc","scope":"current_user","standard":null}
+usb_interface_count=5
+usb_related_count=0
+monitor_errors=["GetCapabilitiesStringLength indisponivel (Windows 3223725449): Uma operação falhou porque uma mensagem DDC/CI tinha um valor inválido no campo de comando.","ColorProfileGetDisplayDefault falhou (HRESULT 2147942402)"]
+global_errors=

@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "run_id": "20261003-060217-452-b363fecb",
+  "started_at_utc": "2026-10-03T06:02:17.4592950Z",
+  "workspace": "C:\\Users\\guiga\\Documents\\WingControl",
+  "setup": {
+    "path": "C:\\Users\\guiga\\Documents\\WingControl\\dist\\WingControl-Setup.exe",
+    "sha256": "FA0FF7DBEB452834BA956CE90A66A497E4A1305EC085ACF84105476E57D4399B"
+  },
+  "install_directory": "C:\\Users\\guiga\\Documents\\WingControl\\build\\qa-install-v2",
+  "separate_data_directory": "C:\\Users\\guiga\\Documents\\WingControl\\build\\qa-data\\run-20261003-060217-452-b363fecb",
+  "steps": [
+    {
+      "name": "Validar o setup e os caminhos isolados",
+      "status": "PASS",
+      "details": {
+        "setup_exists": true,
+        "legacy_residue_files": [
+          "C:\\Users\\guiga\\Documents\\WingControl\\build\\qa-residue\\Uninstall-20261003-051936-950-786181ed.exe"
+        ],
+        "install_and_data_paths_inside_workspace": true,
+        "data_separate": true,
+        "legacy_uninstaller_preserved": true,
+        "install_target_fresh": true
+      }
+    },
+    {
+      "name": "Instalação silenciosa /TEST=1",
+      "status": "PASS",
+      "details": {
+        "exit_code": 0,
+        "docs_sha256": {
+          "VALIDATION.md": {
+            "sha256": "58C641266F394850D8CB8E1DEFE7F70DDB52B76EF8D90B4A28CB28264292CB7C",
+            "matches_source": true
+          },
+          "OSD-COVERAGE.md": {
+            "sha256": "0AB7EF6B8752CD9C082BDB1C207EF8CB9BE63279925443CD97E101C105454E46",
+            "matches_source": true
+          }
+        },
+        "installed_files": [
+          "JSON-LICENSE.txt",
+          "NVAPI-LICENSE.txt",
+          "README.md",
+          "THIRD-PARTY-NOTICES.md",
+          "Uninstall.exe",
+          "WingControl.exe",
+          "WingProbe.exe"
+        ],
+        "installed_docs": [
+          "OSD-COVERAGE.md",
+          "VALIDATION.md"
+        ]
+      }
+    },
+    {
+      "name": "Abrir WingProbe --help",
+      "status": "PASS",
+      "details": {
+        "usage_present": true,
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "Abrir WingControl --smoke-test com datadir isolado",
+      "status": "PASS",
+      "details": {
+        "active_monitor_count": 1,
+        "exit_code": 0,
+        "native_window": true,
+        "screenshot": "C:\\Users\\guiga\\Documents\\WingControl\\build\\qa-data\\run-20261003-060217-452-b363fecb\\smoke.bmp",
+        "hardware_writes": false,
+        "profile_count": 3,
+        "ui_flags": {
+          "profile_editor_dialog": true,
+          "rules_cancel": true,
+          "mapping_cancel": true,
+          "fractional_refresh_preserved": true,
+          "imported_bpc_preserved": true,
+          "compact_window_controls": true
+        },
+        "crud_search_ui": true,
+        "profile_names": [
+          "HDR",
+          "SDR",
+          "Competitivo"
+        ],
+        "screenshot_exists": true
+      }
+    },
+    {
+      "name": "Atualização silenciosa pelo mesmo setup e mesmo destino",
+      "status": "PASS",
+      "details": {
+        "exit_code": 0,
+        "destination_unchanged": true,
+        "profile_data_unchanged": true,
+        "setup_and_payload_sha256": {
+          "setup_sha256": "FA0FF7DBEB452834BA956CE90A66A497E4A1305EC085ACF84105476E57D4399B",
+          "control_sha256": "FFA2F5AB16CB01CC1F304CFDA6F3C159ED797DE7423CB6E8A576C9D0892896B9",
+          "probe_sha256": "ACDE8D58C3832C5F71B74D9DF9EF9BCC097D075406B22511C873429AA5A42411"
+        }
+      }
+    },
+    {
+      "name": "Desinstalação silenciosa NSIS e validação de preservação de dados",
+      "status": "PASS",
+      "details": {
+        "used_standard_silent_self_cleanup": true,
+        "install_files_removed": true,
+        "exit_code": 0,
+        "install_directory_removed": true,
+        "profile_data_preserved": true,
+        "docs_removed": true
+      }
+    }
+  ],
+  "smoke": {
+    "exit_code": 0,
+    "evidence_path": "C:\\Users\\guiga\\Documents\\WingControl\\build\\qa-data\\run-20261003-060217-452-b363fecb\\smoke.json",
+    "screenshot_path": "C:\\Users\\guiga\\Documents\\WingControl\\build\\qa-data\\run-20261003-060217-452-b363fecb\\smoke.bmp",
+    "screenshot_exists": true,
+    "native_window": true,
+    "crud_search_ui": true,
+    "ui_flags": {
+      "profile_editor_dialog": true,
+      "rules_cancel": true,
+      "mapping_cancel": true,
+      "fractional_refresh_preserved": true,
+      "imported_bpc_preserved": true,
+      "compact_window_controls": true
+    },
+    "active_monitor_count": 1,
+    "profile_count": 3,
+    "profile_names": [
+      "HDR",
+      "SDR",
+      "Competitivo"
+    ],
+    "hardware_writes": false
+  },
+  "probe": {
+    "help_exit_code": 0,
+    "usage_present": true
+  },
+  "documentation": {
+    "directory": "C:\\Users\\guiga\\Documents\\WingControl\\build\\qa-install-v2\\docs",
+    "files": {
+      "VALIDATION.md": {
+        "sha256": "58C641266F394850D8CB8E1DEFE7F70DDB52B76EF8D90B4A28CB28264292CB7C",
+        "matches_source": true
+      },
+      "OSD-COVERAGE.md": {
+        "sha256": "0AB7EF6B8752CD9C082BDB1C207EF8CB9BE63279925443CD97E101C105454E46",
+        "matches_source": true
+      }
+    }
+  },
+  "upgrade": {
+    "same_setup": true,
+    "exit_code": 0,
+    "payload_sha256": {
+      "setup_sha256": "FA0FF7DBEB452834BA956CE90A66A497E4A1305EC085ACF84105476E57D4399B",
+      "control_sha256": "FFA2F5AB16CB01CC1F304CFDA6F3C159ED797DE7423CB6E8A576C9D0892896B9",
+      "probe_sha256": "ACDE8D58C3832C5F71B74D9DF9EF9BCC097D075406B22511C873429AA5A42411"
+    },
+    "docs_sha256": {
+      "VALIDATION.md": {
+        "sha256": "58C641266F394850D8CB8E1DEFE7F70DDB52B76EF8D90B4A28CB28264292CB7C",
+        "matches_source": true
+      },
+      "OSD-COVERAGE.md": {
+        "sha256": "0AB7EF6B8752CD9C082BDB1C207EF8CB9BE63279925443CD97E101C105454E46",
+        "matches_source": true
+      }
+    }
+  },
+  "uninstall": {
+    "exit_code": 0,
+    "install_files_removed": true,
+    "installed_docs_removed": true,
+    "separate_profile_data_preserved": true
+  },
+  "finished_at_utc": "2026-10-03T06:02:21.5930765Z",
+  "data_files_preserved": true
+}

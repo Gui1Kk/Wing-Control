@@ -1,0 +1,9 @@
+PASS profile defaults_and_crud
+PASS profile thousand_profile_roundtrip
+PASS profile invalid_import_is_transactional
+PASS profile corrupt_file_uses_backup
+PASS profile rule_priority_and_path_matching
+PASS profile deleting_profile_removes_its_rules
+PASS profile capture_only_readable_values
+PASS profile desired_schema_validation
+PROFILE FAILURES=0

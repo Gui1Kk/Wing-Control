@@ -1,0 +1,111 @@
+Com base exclusivamente no trecho fornecido e nas premissas estabelecidas, identificam-se os seguintes riscos concretos de concorrência e recuperação de estado:
+
+---
+
+### 1. Riscos Concretos de Concorrência
+
+#### 1.1. Quebra do flag `busy` por RAII prematuro (`BusyReset` vs. Novo Worker)
+* **Onde ocorre:**
+  ```cpp
+  struct BusyReset {std::atomic<bool>&b;~BusyReset(){b=false;}} reset{busy};
+  ...
+  busy=false;
+  if(exit_requested)request_exit();
+  ```
+* **Mecanismo da falha:**
+  1. Próximo ao final de `finish`, `busy` é setado manualmente como `false`.
+  2. `if(exit_requested) request_exit()` é chamado. Se houver `pending_transaction` ou `auto_snapshot`, `request_exit()` invoca `start("revert", ...)` ou `start("restore", ...)`. Esse novo worker presumivelmente seta `busy = true`.
+  3. No retorno de `request_exit()`, `finish()` atinge o final do seu escopo, disparando o destrutor do objeto local `reset` (`BusyReset::~BusyReset()`), que executa incondicionalmente `b = false`.
+* **Impacto:** O flag `busy` torna-se `false` enquanto o worker de `revert` ou `restore` ainda está executando em background. Isso destrói a barreira atômica de exclusão mútua, permitindo que novas chamadas a `request_exit()`, ticks de timer ou comandos da bandeja disparem ações paralelas ou chamem `DestroyWindow(hwnd)` antes do término do worker.
+
+#### 1.2. Reentrância da thread de UI via loop modal em `message(...)`
+* **Onde ocorre:** Chamadas a `message(hwnd, ... MB_OK|...)` durante erros e falhas.
+* **Mecanismo da falha:**
+  No Win32, caixas de diálogo modais (`MessageBox`) executam um loop interno de mensagens (`GetMessage` / `DispatchMessage`).
+  - Durante o bloqueio da função `finish` no diálogo modal, a fila de mensagens da janela continua sendo processada.
+  - O usuário pode interagir com o menu de contexto da bandeja (`tray()`).
+  - Em `tray()`, a opção de perfil chama `apply_profile(...)` diretamente, **sem checar `if(busy)` ou `pending_transaction`**.
+* **Impacto:** Permite disparar um novo profile ou worker com `finish()` ainda pausado na pilha de execução, gerando concorrência não controlada e inconsistência de dados.
+
+#### 1.3. Sobrescrita de `result_slot` e perda de resultados de workers
+* **Onde ocorre:**
+  ```cpp
+  {std::lock_guard lock(result_mutex); r = std::move(result_slot);}
+  ```
+* **Mecanismo da falha:**
+  O slot de resultado é único (`result_slot`). Se a proteção de `busy` for violada (pelo reset prematuro descrito no item 1.1 ou por `tray()` sem checagem de `busy`), dois workers concorrentes tentarão atribuir a `result_slot` antes que a UI processe o primeiro `WM_DONE`.
+* **Impacto:** O resultado do worker anterior é sobrescrito e perdido. Se o resultado de um `revert` ou `restore` for sobrescrito, o `finish` correspondente nunca o processará, travando a sequência de finalização da janela.
+
+#### 1.4. Corrida de ciclo de vida e Use-After-Free no encerramento (`DestroyWindow`)
+* **Onde ocorre:**
+  ```cpp
+  start("revert", [this, tx]{ WorkerResult r; r.outcome = engine.revert(tx); return r; });
+  ```
+* **Mecanismo da falha:**
+  As lambdas capturam `this`. Se a janela for destruída externamente (ex.: via `WM_CLOSE`, `WM_DESTROY` ou fechamento forçado) enquanto `engine.revert` ou `engine.restore_snapshot` roda na thread de background, o worker acessará ponteiros do objeto destruído.
+* **Impacto:** Violação de acesso de memória (crash por *use-after-free*).
+
+---
+
+### 2. Riscos Concretos de Recuperação de Estado
+
+#### 2.1. Abortamento da saída e perda de intenção por `exit_requested = false`
+* **Onde ocorre:** Em todos os blocos de erro (`!r->error.empty()`, falha em `restore`, falha em `revert`, exceção ao salvar JSON).
+* **Mecanismo da falha:**
+  Se o encerramento do app foi solicitado pelo usuário (`request_exit()`), mas a reversão ou a restauração do snapshot falhar:
+  - O código força `exit_requested = false`.
+  - A janela não é destruída e o processo não fecha.
+  - Como o estado do hardware pode ter ficado parcialmente alterado, a UI fica presa em modo "suspenso", exigindo intervenção manual sem rota clara de saída de emergência ou encerramento forçado.
+
+#### 2.2. Perda definitiva do ID de transação em falha de `revert`
+* **Onde ocorre:**
+  ```cpp
+  if(!r->outcome.ok){exit_requested=false;suspended=true;message(hwnd,r->outcome.message,MB_OK|MB_ICONWARNING);}
+  if(r->kind=="revert")automatic_id.clear();
+  pending_transaction.clear();
+  ```
+* **Mecanismo da falha:**
+  Se `engine.revert(tx)` falhar (`!r->outcome.ok`), o código ainda executa incondicionalmente `pending_transaction.clear()`.
+* **Impacto:** O ID da transação que falhou é apagado da memória. O app perde a capacidade de tentar reverter novamente. Em seguida, caso uma nova tentativa de saída ocorra, o fluxo pulará direto para `restore_snapshot` com uma transação ainda não revertida ou pendente no driver/hardware.
+
+#### 2.3. Sobrescrita indevida da `baseline` original em caso de falha no `auto_apply`
+* **Onde ocorre:**
+  ```cpp
+  bool automatic=r->kind=="auto_apply";
+  if(automatic&&r->data.contains("baseline"))auto_snapshot=r->data["baseline"];
+  if(!r->apply.ok){
+      suspended=true;automatic_id.clear();...
+  ```
+* **Mecanismo da falha:**
+  `auto_snapshot` é atualizado **antes** da checagem de sucesso (`if(!r->apply.ok)`).
+* **Impacto:** Se o apply falhar, `auto_snapshot` pode ser substituído por dados inválidos ou inconsistentes contidos na resposta de erro, destruindo o snapshot íntegro anterior da sessão.
+
+#### 2.4. Desconexão da cadeia de recuperação sequencial ao sair (`revert` -> `restore`)
+* **Onde ocorre:**
+  Na lógica de encadeamento: `request_exit()` só executa uma etapa por vez (`revert` ou `restore` ou `DestroyWindow`).
+* **Mecanismo da falha:**
+  Ao solicitar saída com transação pendente e baseline ativa:
+  1. `request_exit` dispara `revert`.
+  2. Ao finalizar o `revert`, o código cai no bloco genérico `else` de `finish`.
+  3. Se `revert` falhar, `exit_requested` vira `false` (item 2.1) e `pending_transaction` é limpo (item 2.2). O `restore` subsequente da baseline **nunca é disparado**.
+* **Impacto:** O monitor permanece no estado visual da transação aplicada (que não pôde ser revertida) e a baseline original deixa de ser restaurada.
+
+#### 2.5. Inconsistência entre hardware e persistência em `restore`
+* **Onde ocorre:**
+  ```cpp
+  if(r->outcome.ok){
+      try{
+          atomic_json(root/L"automation-session.json",{{"active",false},{"reason","restored"}});
+          auto_snapshot=json();
+          automatic_id.clear();
+          restore_failed=false;
+      }catch(const std::exception&e){
+          restore_failed=true;exit_requested=false;suspended=true;...
+      }
+  }
+  ```
+* **Mecanismo da falha:**
+  O hardware já foi restaurado com sucesso por `engine.restore_snapshot(snap)` (`r->outcome.ok == true`). Porém, se ocorrer uma falha de I/O em `atomic_json`:
+  - `auto_snapshot` **não** é limpo (continua mantendo a baseline).
+  - `restore_failed = true` e `exit_requested = false`.
+* **Impacto:** Dessincronização entre o estado físico do hardware (já restaurado) e o estado lógico da aplicação (que assume que o restore falhou). Se o usuário tentar sair novamente, o sistema tentará re-restaurar um snapshot desnecessariamente sobre o hardware já restaurado.

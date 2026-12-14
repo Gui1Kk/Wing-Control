@@ -1,0 +1,43 @@
+﻿<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+ <PropertyGroup Label="NuGet">
+  <PkgDir>$(MSBuildThisFileDirectory)packages\</PkgDir>
+  <CppWinRTOptimized>true</CppWinRTOptimized>
+  <MinimalCoreWin>true</MinimalCoreWin>
+  <WindowsPackageType>None</WindowsPackageType>
+  <AppxPackage>false</AppxPackage>
+  <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+  <WindowsAppSDKVerifyTransitiveDependencies>false</WindowsAppSDKVerifyTransitiveDependencies>
+ </PropertyGroup>
+ <Import Project="$(PkgDir)Microsoft.Windows.CppWinRT.3.1.261203.4\build\native\Microsoft.Windows.CppWinRT.props"/>
+ <Import Project="$(PkgDir)Microsoft.Windows.SDK.BuildTools.10.0.26100.4654\build\Microsoft.Windows.SDK.BuildTools.props"/>
+ <Import Project="$(PkgDir)Microsoft.Windows.SDK.BuildTools.MSIX.1.7.251221100\build\Microsoft.Windows.SDK.BuildTools.MSIX.props"/>
+ <Import Project="$(PkgDir)Microsoft.WindowsAppSDK.Base.2.7.2\build\native\Microsoft.WindowsAppSDK.Base.props"/>
+ <Import Project="$(PkgDir)Microsoft.WindowsAppSDK.InteractiveExperiences.2.7.2\build\native\Microsoft.WindowsAppSDK.InteractiveExperiences.props"/>
+ <Import Project="$(PkgDir)Microsoft.WindowsAppSDK.Foundation.2.7.2\build\native\Microsoft.WindowsAppSDK.Foundation.props"/>
+ <Import Project="$(PkgDir)Microsoft.WindowsAppSDK.WinUI.2.7.2\build\native\Microsoft.WindowsAppSDK.WinUI.props"/>
+ <ItemGroup Label="ProjectConfigurations"><ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration></ItemGroup>
+ <PropertyGroup Label="Globals"><ProjectGuid>{D6F78D0F-EBF6-459A-8092-340687FB37EA}</ProjectGuid><WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion><WindowsTargetPlatformMinVersion>10.0.19041.0</WindowsTargetPlatformMinVersion><RootNamespace>WingControl</RootNamespace></PropertyGroup>
+ <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props"/><PropertyGroup Label="Configuration"><ConfigurationType>Application</ConfigurationType><UseDebugLibraries>false</UseDebugLibraries><PlatformToolset>v143</PlatformToolset><CharacterSet>Unicode</CharacterSet></PropertyGroup>
+ <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props"/><Import Project="WingSettings.props"/>
+ <ItemDefinitionGroup><ClCompile><AdditionalOptions>%(AdditionalOptions) /bigobj</AdditionalOptions><PreprocessorDefinitions>%(PreprocessorDefinitions);DISABLE_XAML_GENERATED_MAIN</PreprocessorDefinitions></ClCompile><Link><SubSystem>Windows</SubSystem><AdditionalDependencies>%(AdditionalDependencies);comctl32.lib</AdditionalDependencies></Link></ItemDefinitionGroup>
+ <ItemGroup><Manifest Include="assets\app.manifest"/></ItemGroup>
+ <ItemGroup><ClCompile Include="src\winui_main.cpp"/><ResourceCompile Include="assets\resources.rc"/><None Include="packages.config"/><Reference Include="$(PkgDir)Microsoft.Web.WebView2.1.0.3719.77\lib\Microsoft.Web.WebView2.Core.winmd"><IsWinMDFile>true</IsWinMDFile></Reference></ItemGroup>
+ <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets"/>
+ <Import Project="$(PkgDir)Microsoft.Windows.CppWinRT.3.1.261203.4\build\native\Microsoft.Windows.CppWinRT.targets"/>
+ <Import Project="$(PkgDir)Microsoft.Windows.SDK.BuildTools.10.0.26100.4654\build\Microsoft.Windows.SDK.BuildTools.targets"/>
+ <Import Project="$(PkgDir)Microsoft.Windows.SDK.BuildTools.MSIX.1.7.251221100\build\Microsoft.Windows.SDK.BuildTools.MSIX.targets"/>
+ <Import Project="$(PkgDir)Microsoft.Web.WebView2.1.0.3719.77\build\native\Microsoft.Web.WebView2.targets"/>
+ <Import Project="$(PkgDir)Microsoft.WindowsAppSDK.Base.2.7.2\build\native\Microsoft.WindowsAppSDK.Base.targets"/>
+ <Import Project="$(PkgDir)Microsoft.WindowsAppSDK.InteractiveExperiences.2.7.2\build\native\Microsoft.WindowsAppSDK.InteractiveExperiences.targets"/>
+ <Import Project="$(PkgDir)Microsoft.WindowsAppSDK.Foundation.2.7.2\build\native\Microsoft.WindowsAppSDK.Foundation.targets"/>
+ <Import Project="$(PkgDir)Microsoft.WindowsAppSDK.WinUI.2.7.2\build\native\Microsoft.WindowsAppSDK.WinUI.targets"/>
+ <Target Name="CreateWinRTRegistration" BeforeTargets="AssignTargetPaths;CoreCompile" DependsOnTargets="GetNewAppManifestValues;AddMicrosoftWindowsAppSDKPayloadFilesFromComponents" Inputs="$(MSBuildAllProjects);$(UserApplicationManifest);@(MicrosoftWindowsAppSDKAppxFragmentFiles)" Outputs="$(ApplicationManifest)">
+  <MakeDir Directories="$(SelfContainedIntermediateOutputPath)Manifests\"/>
+  <PropertyGroup><WindowsAppSDKAppManifest>$(SelfContainedIntermediateOutputPath)Manifests\WindowsAppSDK.manifest</WindowsAppSDKAppManifest><WingFragmentList>$(SelfContainedIntermediateOutputPath)Manifests\fragments.txt</WingFragmentList></PropertyGroup>
+  <WriteLinesToFile File="$(WingFragmentList)" Lines="@(MicrosoftWindowsAppSDKAppxFragmentFiles)" Overwrite="true"/>
+  <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildThisFileDirectory)scripts\winrt-manifest.ps1&quot; -FragmentList &quot;$(WingFragmentList)&quot; -Out &quot;$(WindowsAppSDKAppManifest)&quot;"/>
+  <ItemGroup><MtMergeInputs Include="$(WindowsAppSDKAppManifest)"/><MtMergeInputs Condition="'$(UserApplicationManifest)'!=''" Include="$(UserApplicationManifest)"/></ItemGroup>
+  <Exec Command="&quot;$(ManifestTool)&quot; -nologo -manifest @(MtMergeInputs->'&quot;%(Identity)&quot;', ' ') -out:&quot;$(ApplicationManifest)&quot;" WorkingDirectory="$(MSBuildProjectDirectory)"/>
+  <Touch Files="$(ApplicationManifest)"/>
+ </Target>
+</Project>

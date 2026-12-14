@@ -1,0 +1,1186 @@
+{
+  "captured_at": "2026-10-03T04:56:57.624Z",
+  "errors": [],
+  "monitors": [
+    {
+      "active": true,
+      "capabilities": {
+        "ddc_ci": null,
+        "error": "GetCapabilitiesStringLength indisponivel (Windows 3223725449): Uma operação falhou porque uma mensagem DDC/CI tinha um valor inválido no campo de comando.",
+        "string": null,
+        "vcp_codes": []
+      },
+      "display": {
+        "bits_per_color_channel": 10,
+        "hdr": true,
+        "hdr_active_color_mode": 2,
+        "hdr_supported": true,
+        "height": 2160,
+        "refresh_den": 1,
+        "refresh_num": 160,
+        "width": 3840
+      },
+      "edid": "00FFFFFFFFFFFF004D6720270000000025230104B53C2278FFC825AE4D44A8270B5054A54B00D1C08180714FA9C0B300B33CD1FC950008E80030F2705A80B0584A0058542100001A000000FD0030A0FFFF95010A202020202020000000FC0053465747464232373136300A20000000FF003030303030303030303030303002C5020334F123090707830100004B9004030112131F3F61765FE2007FE305C000E60607018B76226D1A0000020930A000046221622198E200A0A0A029503020350058542100001E386100A0A0A055503020340058542100001A00000000000000000000000000000000000000000000000000000000000000000000000000000024701279030003012879F10104FF0E9F002F801F006F083200020004007F2B0204FF0E9F002F803F006F083D0002000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000AA90",
+      "edid_manufacturer": "SKG",
+      "edid_name": "SFWGFB27160",
+      "errors": [
+        "GetCapabilitiesStringLength indisponivel (Windows 3223725449): Uma operação falhou porque uma mensagem DDC/CI tinha um valor inválido no campo de comando.",
+        "ColorProfileGetDisplayDefault falhou (HRESULT 2147942402)"
+      ],
+      "gdi_name": "\\\\.\\DISPLAY1",
+      "icc": {
+        "error": "ColorProfileGetDisplayDefault falhou (HRESULT 2147942402)",
+        "extended": "Principal.icc",
+        "scope": "current_user",
+        "standard": null
+      },
+      "id": "mon-7619B2474A9AF5D4",
+      "identity_verified": true,
+      "interface_path": "\\\\?\\display#skg2720#5&15b6861f&0&uid4355#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}",
+      "modes": [
+        {
+          "height": 480,
+          "refresh_den": 1,
+          "refresh_num": 59,
+          "width": 640
+        },
+        {
+          "height": 480,
+          "refresh_den": 1,
+          "refresh_num": 60,
+          "width": 640
+        },
+        {
+          "height": 480,
+          "refresh_den": 1,
+          "refresh_num": 75,
+          "width": 640
+        },
+        {
+          "height": 480,
+          "refresh_den": 1,
+          "refresh_num": 119,
+          "width": 640
+        },
+        {
+          "height": 480,
+          "refresh_den": 1,
+          "refresh_num": 120,
+          "width": 640
+        },
+        {
+          "height": 480,
+          "refresh_den": 1,
+          "refresh_num": 144,
+          "width": 640
+        },
+        {
+          "height": 480,
+          "refresh_den": 1,
+          "refresh_num": 160,
+          "width": 640
+        },
+        {
+          "height": 480,
+          "refresh_den": 1,
+          "refresh_num": 59,
+          "width": 720
+        },
+        {
+          "height": 480,
+          "refresh_den": 1,
+          "refresh_num": 60,
+          "width": 720
+        },
+        {
+          "height": 480,
+          "refresh_den": 1,
+          "refresh_num": 119,
+          "width": 720
+        },
+        {
+          "height": 480,
+          "refresh_den": 1,
+          "refresh_num": 120,
+          "width": 720
+        },
+        {
+          "height": 480,
+          "refresh_den": 1,
+          "refresh_num": 144,
+          "width": 720
+        },
+        {
+          "height": 480,
+          "refresh_den": 1,
+          "refresh_num": 160,
+          "width": 720
+        },
+        {
+          "height": 576,
+          "refresh_den": 1,
+          "refresh_num": 50,
+          "width": 720
+        },
+        {
+          "height": 576,
+          "refresh_den": 1,
+          "refresh_num": 119,
+          "width": 720
+        },
+        {
+          "height": 576,
+          "refresh_den": 1,
+          "refresh_num": 120,
+          "width": 720
+        },
+        {
+          "height": 576,
+          "refresh_den": 1,
+          "refresh_num": 144,
+          "width": 720
+        },
+        {
+          "height": 576,
+          "refresh_den": 1,
+          "refresh_num": 160,
+          "width": 720
+        },
+        {
+          "height": 600,
+          "refresh_den": 1,
+          "refresh_num": 60,
+          "width": 800
+        },
+        {
+          "height": 600,
+          "refresh_den": 1,
+          "refresh_num": 75,
+          "width": 800
+        },
+        {
+          "height": 600,
+          "refresh_den": 1,
+          "refresh_num": 119,
+          "width": 800
+        },
+        {
+          "height": 600,
+          "refresh_den": 1,
+          "refresh_num": 120,
+          "width": 800
+        },
+        {
+          "height": 600,
+          "refresh_den": 1,
+          "refresh_num": 144,
+          "width": 800
+        },
+        {
+          "height": 600,
+          "refresh_den": 1,
+          "refresh_num": 160,
+          "width": 800
+        },
+        {
+          "height": 768,
+          "refresh_den": 1,
+          "refresh_num": 60,
+          "width": 1024
+        },
+        {
+          "height": 768,
+          "refresh_den": 1,
+          "refresh_num": 75,
+          "width": 1024
+        },
+        {
+          "height": 768,
+          "refresh_den": 1,
+          "refresh_num": 119,
+          "width": 1024
+        },
+        {
+          "height": 768,
+          "refresh_den": 1,
+          "refresh_num": 120,
+          "width": 1024
+        },
+        {
+          "height": 768,
+          "refresh_den": 1,
+          "refresh_num": 144,
+          "width": 1024
+        },
+        {
+          "height": 768,
+          "refresh_den": 1,
+          "refresh_num": 160,
+          "width": 1024
+        },
+        {
+          "height": 864,
+          "refresh_den": 1,
+          "refresh_num": 75,
+          "width": 1152
+        },
+        {
+          "height": 864,
+          "refresh_den": 1,
+          "refresh_num": 119,
+          "width": 1152
+        },
+        {
+          "height": 864,
+          "refresh_den": 1,
+          "refresh_num": 120,
+          "width": 1152
+        },
+        {
+          "height": 864,
+          "refresh_den": 1,
+          "refresh_num": 144,
+          "width": 1152
+        },
+        {
+          "height": 864,
+          "refresh_den": 1,
+          "refresh_num": 160,
+          "width": 1152
+        },
+        {
+          "height": 664,
+          "refresh_den": 1,
+          "refresh_num": 50,
+          "width": 1176
+        },
+        {
+          "height": 664,
+          "refresh_den": 1,
+          "refresh_num": 59,
+          "width": 1176
+        },
+        {
+          "height": 664,
+          "refresh_den": 1,
+          "refresh_num": 60,
+          "width": 1176
+        },
+        {
+          "height": 664,
+          "refresh_den": 1,
+          "refresh_num": 119,
+          "width": 1176
+        },
+        {
+          "height": 664,
+          "refresh_den": 1,
+          "refresh_num": 120,
+          "width": 1176
+        },
+        {
+          "height": 664,
+          "refresh_den": 1,
+          "refresh_num": 144,
+          "width": 1176
+        },
+        {
+          "height": 664,
+          "refresh_den": 1,
+          "refresh_num": 160,
+          "width": 1176
+        },
+        {
+          "height": 720,
+          "refresh_den": 1,
+          "refresh_num": 50,
+          "width": 1280
+        },
+        {
+          "height": 720,
+          "refresh_den": 1,
+          "refresh_num": 59,
+          "width": 1280
+        },
+        {
+          "height": 720,
+          "refresh_den": 1,
+          "refresh_num": 60,
+          "width": 1280
+        },
+        {
+          "height": 720,
+          "refresh_den": 1,
+          "refresh_num": 119,
+          "width": 1280
+        },
+        {
+          "height": 720,
+          "refresh_den": 1,
+          "refresh_num": 120,
+          "width": 1280
+        },
+        {
+          "height": 720,
+          "refresh_den": 1,
+          "refresh_num": 144,
+          "width": 1280
+        },
+        {
+          "height": 720,
+          "refresh_den": 1,
+          "refresh_num": 160,
+          "width": 1280
+        },
+        {
+          "height": 768,
+          "refresh_den": 1,
+          "refresh_num": 60,
+          "width": 1280
+        },
+        {
+          "height": 768,
+          "refresh_den": 1,
+          "refresh_num": 75,
+          "width": 1280
+        },
+        {
+          "height": 768,
+          "refresh_den": 1,
+          "refresh_num": 119,
+          "width": 1280
+        },
+        {
+          "height": 768,
+          "refresh_den": 1,
+          "refresh_num": 120,
+          "width": 1280
+        },
+        {
+          "height": 768,
+          "refresh_den": 1,
+          "refresh_num": 144,
+          "width": 1280
+        },
+        {
+          "height": 768,
+          "refresh_den": 1,
+          "refresh_num": 160,
+          "width": 1280
+        },
+        {
+          "height": 800,
+          "refresh_den": 1,
+          "refresh_num": 60,
+          "width": 1280
+        },
+        {
+          "height": 800,
+          "refresh_den": 1,
+          "refresh_num": 75,
+          "width": 1280
+        },
+        {
+          "height": 800,
+          "refresh_den": 1,
+          "refresh_num": 119,
+          "width": 1280
+        },
+        {
+          "height": 800,
+          "refresh_den": 1,
+          "refresh_num": 120,
+          "width": 1280
+        },
+        {
+          "height": 800,
+          "refresh_den": 1,
+          "refresh_num": 144,
+          "width": 1280
+        },
+        {
+          "height": 800,
+          "refresh_den": 1,
+          "refresh_num": 160,
+          "width": 1280
+        },
+        {
+          "height": 960,
+          "refresh_den": 1,
+          "refresh_num": 60,
+          "width": 1280
+        },
+        {
+          "height": 960,
+          "refresh_den": 1,
+          "refresh_num": 75,
+          "width": 1280
+        },
+        {
+          "height": 960,
+          "refresh_den": 1,
+          "refresh_num": 119,
+          "width": 1280
+        },
+        {
+          "height": 960,
+          "refresh_den": 1,
+          "refresh_num": 120,
+          "width": 1280
+        },
+        {
+          "height": 960,
+          "refresh_den": 1,
+          "refresh_num": 144,
+          "width": 1280
+        },
+        {
+          "height": 960,
+          "refresh_den": 1,
+          "refresh_num": 160,
+          "width": 1280
+        },
+        {
+          "height": 1024,
+          "refresh_den": 1,
+          "refresh_num": 60,
+          "width": 1280
+        },
+        {
+          "height": 1024,
+          "refresh_den": 1,
+          "refresh_num": 75,
+          "width": 1280
+        },
+        {
+          "height": 1024,
+          "refresh_den": 1,
+          "refresh_num": 119,
+          "width": 1280
+        },
+        {
+          "height": 1024,
+          "refresh_den": 1,
+          "refresh_num": 120,
+          "width": 1280
+        },
+        {
+          "height": 1024,
+          "refresh_den": 1,
+          "refresh_num": 144,
+          "width": 1280
+        },
+        {
+          "height": 1024,
+          "refresh_den": 1,
+          "refresh_num": 160,
+          "width": 1280
+        },
+        {
+          "height": 768,
+          "refresh_den": 1,
+          "refresh_num": 60,
+          "width": 1360
+        },
+        {
+          "height": 768,
+          "refresh_den": 1,
+          "refresh_num": 119,
+          "width": 1360
+        },
+        {
+          "height": 768,
+          "refresh_den": 1,
+          "refresh_num": 120,
+          "width": 1360
+        },
+        {
+          "height": 768,
+          "refresh_den": 1,
+          "refresh_num": 144,
+          "width": 1360
+        },
+        {
+          "height": 768,
+          "refresh_den": 1,
+          "refresh_num": 160,
+          "width": 1360
+        },
+        {
+          "height": 768,
+          "refresh_den": 1,
+          "refresh_num": 60,
+          "width": 1366
+        },
+        {
+          "height": 768,
+          "refresh_den": 1,
+          "refresh_num": 119,
+          "width": 1366
+        },
+        {
+          "height": 768,
+          "refresh_den": 1,
+          "refresh_num": 120,
+          "width": 1366
+        },
+        {
+          "height": 768,
+          "refresh_den": 1,
+          "refresh_num": 144,
+          "width": 1366
+        },
+        {
+          "height": 768,
+          "refresh_den": 1,
+          "refresh_num": 160,
+          "width": 1366
+        },
+        {
+          "height": 900,
+          "refresh_den": 1,
+          "refresh_num": 60,
+          "width": 1440
+        },
+        {
+          "height": 900,
+          "refresh_den": 1,
+          "refresh_num": 119,
+          "width": 1440
+        },
+        {
+          "height": 900,
+          "refresh_den": 1,
+          "refresh_num": 120,
+          "width": 1440
+        },
+        {
+          "height": 900,
+          "refresh_den": 1,
+          "refresh_num": 144,
+          "width": 1440
+        },
+        {
+          "height": 900,
+          "refresh_den": 1,
+          "refresh_num": 160,
+          "width": 1440
+        },
+        {
+          "height": 1080,
+          "refresh_den": 1,
+          "refresh_num": 50,
+          "width": 1440
+        },
+        {
+          "height": 1080,
+          "refresh_den": 1,
+          "refresh_num": 59,
+          "width": 1440
+        },
+        {
+          "height": 1080,
+          "refresh_den": 1,
+          "refresh_num": 60,
+          "width": 1440
+        },
+        {
+          "height": 1080,
+          "refresh_den": 1,
+          "refresh_num": 119,
+          "width": 1440
+        },
+        {
+          "height": 1080,
+          "refresh_den": 1,
+          "refresh_num": 120,
+          "width": 1440
+        },
+        {
+          "height": 1080,
+          "refresh_den": 1,
+          "refresh_num": 144,
+          "width": 1440
+        },
+        {
+          "height": 1080,
+          "refresh_den": 1,
+          "refresh_num": 160,
+          "width": 1440
+        },
+        {
+          "height": 900,
+          "refresh_den": 1,
+          "refresh_num": 60,
+          "width": 1600
+        },
+        {
+          "height": 900,
+          "refresh_den": 1,
+          "refresh_num": 119,
+          "width": 1600
+        },
+        {
+          "height": 900,
+          "refresh_den": 1,
+          "refresh_num": 120,
+          "width": 1600
+        },
+        {
+          "height": 900,
+          "refresh_den": 1,
+          "refresh_num": 144,
+          "width": 1600
+        },
+        {
+          "height": 900,
+          "refresh_den": 1,
+          "refresh_num": 160,
+          "width": 1600
+        },
+        {
+          "height": 1024,
+          "refresh_den": 1,
+          "refresh_num": 59,
+          "width": 1600
+        },
+        {
+          "height": 1024,
+          "refresh_den": 1,
+          "refresh_num": 60,
+          "width": 1600
+        },
+        {
+          "height": 1024,
+          "refresh_den": 1,
+          "refresh_num": 119,
+          "width": 1600
+        },
+        {
+          "height": 1024,
+          "refresh_den": 1,
+          "refresh_num": 120,
+          "width": 1600
+        },
+        {
+          "height": 1024,
+          "refresh_den": 1,
+          "refresh_num": 144,
+          "width": 1600
+        },
+        {
+          "height": 1024,
+          "refresh_den": 1,
+          "refresh_num": 160,
+          "width": 1600
+        },
+        {
+          "height": 1200,
+          "refresh_den": 1,
+          "refresh_num": 60,
+          "width": 1600
+        },
+        {
+          "height": 1200,
+          "refresh_den": 1,
+          "refresh_num": 119,
+          "width": 1600
+        },
+        {
+          "height": 1200,
+          "refresh_den": 1,
+          "refresh_num": 120,
+          "width": 1600
+        },
+        {
+          "height": 1200,
+          "refresh_den": 1,
+          "refresh_num": 144,
+          "width": 1600
+        },
+        {
+          "height": 1200,
+          "refresh_den": 1,
+          "refresh_num": 160,
+          "width": 1600
+        },
+        {
+          "height": 1050,
+          "refresh_den": 1,
+          "refresh_num": 59,
+          "width": 1680
+        },
+        {
+          "height": 1050,
+          "refresh_den": 1,
+          "refresh_num": 60,
+          "width": 1680
+        },
+        {
+          "height": 1050,
+          "refresh_den": 1,
+          "refresh_num": 119,
+          "width": 1680
+        },
+        {
+          "height": 1050,
+          "refresh_den": 1,
+          "refresh_num": 120,
+          "width": 1680
+        },
+        {
+          "height": 1050,
+          "refresh_den": 1,
+          "refresh_num": 144,
+          "width": 1680
+        },
+        {
+          "height": 1050,
+          "refresh_den": 1,
+          "refresh_num": 160,
+          "width": 1680
+        },
+        {
+          "height": 1080,
+          "refresh_den": 1,
+          "refresh_num": 50,
+          "width": 1920
+        },
+        {
+          "height": 1080,
+          "refresh_den": 1,
+          "refresh_num": 59,
+          "width": 1920
+        },
+        {
+          "height": 1080,
+          "refresh_den": 1,
+          "refresh_num": 60,
+          "width": 1920
+        },
+        {
+          "height": 1080,
+          "refresh_den": 1,
+          "refresh_num": 119,
+          "width": 1920
+        },
+        {
+          "height": 1080,
+          "refresh_den": 1,
+          "refresh_num": 120,
+          "width": 1920
+        },
+        {
+          "height": 1080,
+          "refresh_den": 1,
+          "refresh_num": 144,
+          "width": 1920
+        },
+        {
+          "height": 1080,
+          "refresh_den": 1,
+          "refresh_num": 160,
+          "width": 1920
+        },
+        {
+          "height": 1200,
+          "refresh_den": 1,
+          "refresh_num": 60,
+          "width": 1920
+        },
+        {
+          "height": 1200,
+          "refresh_den": 1,
+          "refresh_num": 119,
+          "width": 1920
+        },
+        {
+          "height": 1200,
+          "refresh_den": 1,
+          "refresh_num": 120,
+          "width": 1920
+        },
+        {
+          "height": 1200,
+          "refresh_den": 1,
+          "refresh_num": 144,
+          "width": 1920
+        },
+        {
+          "height": 1200,
+          "refresh_den": 1,
+          "refresh_num": 160,
+          "width": 1920
+        },
+        {
+          "height": 1440,
+          "refresh_den": 1,
+          "refresh_num": 60,
+          "width": 1920
+        },
+        {
+          "height": 1440,
+          "refresh_den": 1,
+          "refresh_num": 119,
+          "width": 1920
+        },
+        {
+          "height": 1440,
+          "refresh_den": 1,
+          "refresh_num": 120,
+          "width": 1920
+        },
+        {
+          "height": 1440,
+          "refresh_den": 1,
+          "refresh_num": 144,
+          "width": 1920
+        },
+        {
+          "height": 1440,
+          "refresh_den": 1,
+          "refresh_num": 160,
+          "width": 1920
+        },
+        {
+          "height": 1536,
+          "refresh_den": 1,
+          "refresh_num": 29,
+          "width": 2048
+        },
+        {
+          "height": 1536,
+          "refresh_den": 1,
+          "refresh_num": 30,
+          "width": 2048
+        },
+        {
+          "height": 1536,
+          "refresh_den": 1,
+          "refresh_num": 59,
+          "width": 2048
+        },
+        {
+          "height": 1536,
+          "refresh_den": 1,
+          "refresh_num": 60,
+          "width": 2048
+        },
+        {
+          "height": 1536,
+          "refresh_den": 1,
+          "refresh_num": 119,
+          "width": 2048
+        },
+        {
+          "height": 1536,
+          "refresh_den": 1,
+          "refresh_num": 120,
+          "width": 2048
+        },
+        {
+          "height": 1536,
+          "refresh_den": 1,
+          "refresh_num": 144,
+          "width": 2048
+        },
+        {
+          "height": 1536,
+          "refresh_den": 1,
+          "refresh_num": 160,
+          "width": 2048
+        },
+        {
+          "height": 1440,
+          "refresh_den": 1,
+          "refresh_num": 60,
+          "width": 2560
+        },
+        {
+          "height": 1440,
+          "refresh_den": 1,
+          "refresh_num": 119,
+          "width": 2560
+        },
+        {
+          "height": 1440,
+          "refresh_den": 1,
+          "refresh_num": 120,
+          "width": 2560
+        },
+        {
+          "height": 1440,
+          "refresh_den": 1,
+          "refresh_num": 144,
+          "width": 2560
+        },
+        {
+          "height": 1440,
+          "refresh_den": 1,
+          "refresh_num": 160,
+          "width": 2560
+        },
+        {
+          "height": 1600,
+          "refresh_den": 1,
+          "refresh_num": 29,
+          "width": 2560
+        },
+        {
+          "height": 1600,
+          "refresh_den": 1,
+          "refresh_num": 30,
+          "width": 2560
+        },
+        {
+          "height": 1600,
+          "refresh_den": 1,
+          "refresh_num": 59,
+          "width": 2560
+        },
+        {
+          "height": 1600,
+          "refresh_den": 1,
+          "refresh_num": 60,
+          "width": 2560
+        },
+        {
+          "height": 1600,
+          "refresh_den": 1,
+          "refresh_num": 119,
+          "width": 2560
+        },
+        {
+          "height": 1600,
+          "refresh_den": 1,
+          "refresh_num": 120,
+          "width": 2560
+        },
+        {
+          "height": 1600,
+          "refresh_den": 1,
+          "refresh_num": 144,
+          "width": 2560
+        },
+        {
+          "height": 1600,
+          "refresh_den": 1,
+          "refresh_num": 160,
+          "width": 2560
+        },
+        {
+          "height": 2160,
+          "refresh_den": 1,
+          "refresh_num": 29,
+          "width": 3840
+        },
+        {
+          "height": 2160,
+          "refresh_den": 1,
+          "refresh_num": 30,
+          "width": 3840
+        },
+        {
+          "height": 2160,
+          "refresh_den": 1,
+          "refresh_num": 59,
+          "width": 3840
+        },
+        {
+          "height": 2160,
+          "refresh_den": 1,
+          "refresh_num": 60,
+          "width": 3840
+        },
+        {
+          "height": 2160,
+          "refresh_den": 1,
+          "refresh_num": 119,
+          "width": 3840
+        },
+        {
+          "height": 2160,
+          "refresh_den": 1,
+          "refresh_num": 120,
+          "width": 3840
+        },
+        {
+          "height": 2160,
+          "refresh_den": 1,
+          "refresh_num": 144,
+          "width": 3840
+        },
+        {
+          "height": 2160,
+          "refresh_den": 1,
+          "refresh_num": 160,
+          "width": 3840
+        }
+      ],
+      "name": "SFWGFB27160",
+      "nvidia": {
+        "bpc": 10,
+        "error": null,
+        "format": "RGB",
+        "range": "Full",
+        "status": "ok",
+        "supported": {
+          "combinations": [
+            {
+              "bpc": 8,
+              "format": "RGB",
+              "range": "Full"
+            },
+            {
+              "bpc": 8,
+              "format": "RGB",
+              "range": "Limited"
+            },
+            {
+              "bpc": 8,
+              "format": "YUV422",
+              "range": "Limited"
+            },
+            {
+              "bpc": 8,
+              "format": "YUV444",
+              "range": "Limited"
+            },
+            {
+              "bpc": 8,
+              "format": "YUV420",
+              "range": "Limited"
+            },
+            {
+              "bpc": 10,
+              "format": "RGB",
+              "range": "Full"
+            },
+            {
+              "bpc": 10,
+              "format": "RGB",
+              "range": "Limited"
+            },
+            {
+              "bpc": 10,
+              "format": "YUV422",
+              "range": "Limited"
+            },
+            {
+              "bpc": 10,
+              "format": "YUV444",
+              "range": "Limited"
+            },
+            {
+              "bpc": 10,
+              "format": "YUV420",
+              "range": "Limited"
+            },
+            {
+              "bpc": 12,
+              "format": "RGB",
+              "range": "Full"
+            },
+            {
+              "bpc": 12,
+              "format": "RGB",
+              "range": "Limited"
+            },
+            {
+              "bpc": 12,
+              "format": "YUV422",
+              "range": "Limited"
+            },
+            {
+              "bpc": 12,
+              "format": "YUV444",
+              "range": "Limited"
+            },
+            {
+              "bpc": 12,
+              "format": "YUV420",
+              "range": "Limited"
+            }
+          ],
+          "query_complete": true,
+          "scope": "current_active_display_mode"
+        }
+      },
+      "setupapi_name": "Generic Monitor (SFWGFB27160)",
+      "vcp": {
+        "10": {
+          "current": 52,
+          "error": null,
+          "maximum": 100,
+          "readable": true
+        },
+        "12": {
+          "current": 50,
+          "error": null,
+          "maximum": 100,
+          "readable": true
+        },
+        "14": {
+          "current": 2,
+          "error": null,
+          "maximum": 5,
+          "readable": true
+        },
+        "60": {
+          "current": 0,
+          "error": null,
+          "maximum": null,
+          "readable": true
+        }
+      }
+    }
+  ],
+  "schema_version": 1,
+  "usb_interfaces": [
+    {
+      "class": "USB",
+      "hardware_id": "USB\\VID_1D6C&PID_0103&REV_0200",
+      "interface_id": "usb-6BE48CCDA719E118",
+      "manufacturer": "(Standard USB Host Controller)",
+      "name": "USB Composite Device",
+      "opened": false,
+      "reports_sent": false
+    },
+    {
+      "class": "USB",
+      "hardware_id": "USB\\VID_0C45&PID_5004&REV_0105",
+      "interface_id": "usb-E2C75D8E97EC1D4B",
+      "manufacturer": "(Standard USB Host Controller)",
+      "name": "USB Composite Device",
+      "opened": false,
+      "reports_sent": false
+    },
+    {
+      "class": "USB",
+      "hardware_id": "USB\\VID_0B05&PID_19AF&REV_0100",
+      "interface_id": "usb-35AC04F9CD3A9B9D",
+      "manufacturer": "(Standard USB Host Controller)",
+      "name": "USB Composite Device",
+      "opened": false,
+      "reports_sent": false
+    },
+    {
+      "class": "USB",
+      "hardware_id": "USB\\VID_3142&PID_0B19&REV_0100",
+      "interface_id": "usb-AFAF2DCEA907F8CE",
+      "manufacturer": "(Standard USB Host Controller)",
+      "name": "USB Composite Device",
+      "opened": false,
+      "reports_sent": false
+    },
+    {
+      "class": "USB",
+      "hardware_id": "USB\\VID_1D57&PID_FA65&REV_0016",
+      "interface_id": "usb-0270B8E11972172A",
+      "manufacturer": "(Standard USB Host Controller)",
+      "name": "USB Composite Device",
+      "opened": false,
+      "reports_sent": false
+    }
+  ]
+}

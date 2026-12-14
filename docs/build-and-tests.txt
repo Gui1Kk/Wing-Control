@@ -1,0 +1,31 @@
+
+  WingCommon.vcxproj -> C:\Users\guiga\Documents\WingControl\build\Release\WingCommon.lib
+
+  app_main.cpp
+  WingControl.vcxproj -> C:\Users\guiga\Documents\WingControl\build\Release\WingControl.exe
+
+  WingProbe.vcxproj -> C:\Users\guiga\Documents\WingControl\build\Release\WingProbe.exe
+
+  WingTests.vcxproj -> C:\Users\guiga\Documents\WingControl\build\Release\WingTests.exe
+PASS profile defaults_and_crud
+PASS profile thousand_profile_roundtrip
+PASS profile invalid_import_is_transactional
+PASS profile corrupt_file_uses_backup
+PASS profile rule_priority_and_path_matching
+PASS profile deleting_profile_removes_its_rules
+PASS profile capture_only_readable_values
+PASS profile desired_schema_validation
+PASS engine snapshot_diff
+PASS engine preflight_gates
+PASS engine apply_and_confirm
+PASS engine partial_write_rollback
+PASS engine dual_mode_reenumeration
+PASS engine readback_mismatch_rollback
+PASS engine automatic_and_timeout
+PASS engine resolved_mapping_bindings
+PASS engine guided_mapping_confirmation
+PASS engine snapshot_capture_and_noop_restore
+PASS engine abandoned_journal_recovery
+PASS engine setter_exception_rollback
+PASS engine watchdog_long_mutex_wait
+TOTAL FAILURES=0
